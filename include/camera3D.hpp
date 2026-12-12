@@ -32,4 +32,12 @@ class camera3D
             const my_math::vec3& world_up_vec
 
         ) noexcept;
+
+
+        [[nodiscard]] my_math::vec3 get_origin () const noexcept;
+        [[nodiscard]] my_math::vec2 get_size () const noexcept;
+        [[nodiscard]] my_math::vec2 get_plane_size () const noexcept;
+        [[nodiscard]] my_math::vec3 get_right () const noexcept;
+        [[nodiscard]] my_math::vec3 get_up () const noexcept;
+        [[nodiscard]] my_math::vec3 get_plane_left_up_corner () const noexcept;
 };

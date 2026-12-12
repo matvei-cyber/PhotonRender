@@ -31,3 +31,40 @@ camera3D::camera3D
     right = direction.cross (world_up).normalized ();
     up = right.cross (direction).normalized ();
 }
+
+
+
+
+[[nodiscard]] my_math::vec3 camera3D::get_origin () const noexcept
+{
+    return origin;
+}
+
+[[nodiscard]] my_math::vec2 camera3D::get_size () const noexcept
+{
+    return my_math::vec2
+    {
+        static_cast <float> (width),
+        static_cast <float> (height)
+    };
+}
+
+[[nodiscard]] my_math::vec2 camera3D::get_plane_size () const noexcept
+{
+    return plane_size;
+}
+
+[[nodiscard]] my_math::vec3 camera3D::get_right () const noexcept
+{
+    return right;
+}
+
+[[nodiscard]] my_math::vec3 camera3D::get_up () const noexcept
+{
+    return up;
+}
+
+[[nodiscard]] my_math::vec3 camera3D::get_plane_left_up_corner () const noexcept
+{
+    return plane_position.sub (right.mul (plane_size.x / 2.0f)).add (up.mul (plane_size.y / 2.0f));
+}
