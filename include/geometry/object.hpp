@@ -7,5 +7,5 @@ class Object
 	public:
 
 		virtual ~Object () = default;
-		virtual bool intersect (Photon& current_photon) const = 0;
+		virtual [[nodiscard]] bool intersect (Photon& current_photon) const = 0;
 };

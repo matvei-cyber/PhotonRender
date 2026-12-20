@@ -13,7 +13,7 @@ class Sphere : public Object
 
 	public:
 
-		Sphere (const my_math::vec3& origin_vec, const double radius_value, const BSDF* material_ptr) noexcept;
+		Sphere (const my_math::vec3& origin_vec, const double radius_value, const BSDF* BSDF_ptr) noexcept;
 		Sphere (const my_math::vec3& origin_vec, const double radius_value, const Emitter* emitter_ptr) noexcept;
 
 		[[nodiscard]] my_math::vec3 get_origin () const noexcept;

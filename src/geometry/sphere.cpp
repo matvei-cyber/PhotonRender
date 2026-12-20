@@ -1,11 +1,11 @@
 #include <geometry/sphere.hpp>
 
 
-Sphere::Sphere (const my_math::vec3& origin_vec, const double radius_value, const BSDF* material_ptr) noexcept
+Sphere::Sphere (const my_math::vec3& origin_vec, const double radius_value, const BSDF* BSDF_ptr) noexcept
 {
 	origin = origin_vec;
 	radius = radius_value;
-	material = material_ptr;
+	material = BSDF_ptr;
 }
 
 Sphere::Sphere (const my_math::vec3& origin_vec, const double radius_value, const Emitter* emitter_ptr) noexcept
@@ -68,6 +68,8 @@ void Sphere::set_emitter (const Emitter* new_emitter_ptr) noexcept
 	if (disc < my_math::div_epsilon)
 	{
 		return false;
+		current_photon.info.material = nullptr;
+		current_photon.info.emitter = nullptr;
 	}
 
 	const double disc_sq = std::sqrt (disc);
@@ -78,12 +80,18 @@ void Sphere::set_emitter (const Emitter* new_emitter_ptr) noexcept
 		t = -DL + disc_sq;
 	}
 
-	if (t < -my_math::div_epsilon)
+	if ((t < -my_math::div_epsilon) || (t >= current_photon.info.distance))
 	{
 		return false;
+		current_photon.info.material = nullptr;
+		current_photon.info.emitter = nullptr;
 	}
 
 	current_photon.info.point = O.add (D.mul (t));
+	current_photon.info.normal = get_normal (current_photon.info.point);
+	current_photon.info.distance = t;
+	current_photon.info.material = material;
+	current_photon.info.emitter = emitter;
 	return true;
 }
 

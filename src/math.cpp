@@ -7,7 +7,7 @@ namespace my_math
 	vec2::vec2 (const double x_value, const double y_value) noexcept : x (x_value), y (y_value) {}
 
 
-	[[nodiscard]] vec2 vec2::operator- () const noexcept
+	vec2 vec2::operator- () const noexcept
 	{
 		return vec2
 		{
@@ -17,7 +17,7 @@ namespace my_math
 	}
 
 
-	[[nodiscard]] vec2 vec2::add (const vec2& other) const noexcept
+	vec2 vec2::add (const vec2& other) const noexcept
 	{
 		return vec2
 		{
@@ -32,7 +32,7 @@ namespace my_math
 	}
 
 
-	[[nodiscard]] vec2 vec2::sub (const vec2& other) const noexcept
+	vec2 vec2::sub (const vec2& other) const noexcept
 	{
 		return vec2
 		{
@@ -47,7 +47,7 @@ namespace my_math
 	}
 
 
-	[[nodiscard]] vec2 vec2::mul (const double num) const noexcept
+	vec2 vec2::mul (const double num) const noexcept
 	{
 		return vec2
 		{
@@ -62,7 +62,7 @@ namespace my_math
 	}
 
 
-	[[nodiscard]] vec2 vec2::operator* (const vec2& other) const noexcept
+	vec2 vec2::operator* (const vec2& other) const noexcept
 	{
 		return vec2
 		{
@@ -77,7 +77,7 @@ namespace my_math
 	}
 
 
-	[[nodiscard]] vec2 vec2::div (const double num) const noexcept
+	vec2 vec2::div (const double num) const noexcept
 	{
 		if (std::fabs (num) > div_epsilon)
 		{
@@ -103,7 +103,7 @@ namespace my_math
 	}
 
 
-	[[nodiscard]] vec2 vec2::inv_vec () const noexcept
+	vec2 vec2::inv_vec () const noexcept
 	{
 		if
 		(
@@ -125,7 +125,7 @@ namespace my_math
 		};
 	}
 
-	[[nodiscard]] vec2 vec2::operator/ (const vec2& other) const noexcept
+	vec2 vec2::operator/ (const vec2& other) const noexcept
 	{
 		if
 		(
@@ -150,22 +150,22 @@ namespace my_math
 	}
 
 
-	[[nodiscard]] double vec2::dot (const vec2& other) const noexcept
+	double vec2::dot (const vec2& other) const noexcept
 	{
 		return (this -> x * other.x) + (this -> y * other.y);
 	}
 
-	[[nodiscard]] double vec2::cross (const vec2& other) const noexcept
+	double vec2::cross (const vec2& other) const noexcept
 	{
 		return (this -> x * other.y) - (this -> y * other.x);
 	}
 
-	[[nodiscard]] double vec2::length_sq () const noexcept
+	double vec2::length_sq () const noexcept
 	{
 		return this -> dot (*this);
 	}
 
-	[[nodiscard]] double vec2::length () const noexcept
+	double vec2::length () const noexcept
 	{
 		const double len_sq = this -> length_sq ();
 
@@ -178,7 +178,7 @@ namespace my_math
 	}
 
 
-	[[nodiscard]] vec2 vec2::normalized () const noexcept
+	vec2 vec2::normalized () const noexcept
 	{
 		const double len = this -> length_sq ();
 
@@ -200,7 +200,7 @@ namespace my_math
 	}
 
 
-	[[nodiscard]] vec2 vec2::right_normal () const noexcept
+	vec2 vec2::right_normal () const noexcept
 	{
 		return vec2
 		{
@@ -209,7 +209,7 @@ namespace my_math
 		};
 	}
 
-	[[nodiscard]] vec2 vec2::left_normal () const noexcept
+	vec2 vec2::left_normal () const noexcept
 	{
 		return vec2
 		{
@@ -219,12 +219,12 @@ namespace my_math
 	}
 
 
-	[[nodiscard]] bool vec2::operator== (const vec2& other) const noexcept
+	bool vec2::operator== (const vec2& other) const noexcept
 	{
 		return other.sub (*this).length_sq () <= len_sq_epsilon;
 	}
 
-	[[nodiscard]] bool vec2::operator!= (const vec2& other) const noexcept
+	bool vec2::operator!= (const vec2& other) const noexcept
 	{
 		return !(*this == other);
 	}
@@ -236,7 +236,7 @@ namespace my_math
 	vec3::vec3 (const double x_value, const double y_value, const double z_value) noexcept : x (x_value), y (y_value), z (z_value) {}
 
 
-	[[nodiscard]] vec3 vec3::operator- () const noexcept
+	vec3 vec3::operator- () const noexcept
 	{
 		return vec3
 		{
@@ -247,7 +247,7 @@ namespace my_math
 	}
 
 
-	[[nodiscard]] vec3 vec3::add (const vec3& other) const noexcept
+	vec3 vec3::add (const vec3& other) const noexcept
 	{
 		return vec3
 		{
@@ -263,7 +263,7 @@ namespace my_math
 	}
 
 
-	[[nodiscard]] vec3 vec3::sub (const vec3& other) const noexcept
+	vec3 vec3::sub (const vec3& other) const noexcept
 	{
 		return vec3
 		{
@@ -279,7 +279,7 @@ namespace my_math
 	}
 
 
-	[[nodiscard]] vec3 vec3::mul (const double num) const noexcept
+	vec3 vec3::mul (const double num) const noexcept
 	{
 		return vec3
 		{
@@ -295,7 +295,7 @@ namespace my_math
 	}
 
 
-	[[nodiscard]] vec3 vec3::operator* (const vec3& other) const noexcept
+	vec3 vec3::operator* (const vec3& other) const noexcept
 	{
 		return vec3
 		{
@@ -311,7 +311,7 @@ namespace my_math
 	}
 
 
-	[[nodiscard]] vec3 vec3::div (const double num) const noexcept
+	vec3 vec3::div (const double num) const noexcept
 	{
 		if (std::fabs (num) > div_epsilon)
 		{
@@ -339,7 +339,7 @@ namespace my_math
 	}
 
 
-	[[nodiscard]] vec3 vec3::inv_vec () const noexcept
+	vec3 vec3::inv_vec () const noexcept
 	{
 		if
 			(
@@ -364,7 +364,7 @@ namespace my_math
 		};
 	}
 
-	[[nodiscard]] vec3 vec3::operator/ (const vec3& other) const noexcept
+	vec3 vec3::operator/ (const vec3& other) const noexcept
 	{
 		if
 		(
@@ -397,12 +397,12 @@ namespace my_math
 	}
 
 
-	[[nodiscard]] double vec3::dot (const vec3& other) const noexcept
+	double vec3::dot (const vec3& other) const noexcept
 	{
 		return (this -> x * other.x) + (this -> y * other.y) + (this -> z * other.z);
 	}
 
-	[[nodiscard]] vec3 vec3::cross (const vec3& other) const noexcept
+	vec3 vec3::cross (const vec3& other) const noexcept
 	{
 		return vec3
 		{
@@ -412,12 +412,12 @@ namespace my_math
 		};
 	}
 
-	[[nodiscard]] double vec3::length_sq () const noexcept
+	double vec3::length_sq () const noexcept
 	{
 		return this -> dot (*this);
 	}
 
-	[[nodiscard]] double vec3::length () const noexcept
+	double vec3::length () const noexcept
 	{
 		const double len_sq = this -> length_sq ();
 
@@ -430,7 +430,7 @@ namespace my_math
 	}
 
 
-	[[nodiscard]] vec3 vec3::normalized () const noexcept
+	vec3 vec3::normalized () const noexcept
 	{
 		const double len = this -> length_sq ();
 
@@ -453,12 +453,12 @@ namespace my_math
 	}
 
 
-	[[nodiscard]] bool vec3::operator== (const vec3& other) const noexcept
+	bool vec3::operator== (const vec3& other) const noexcept
 	{
 		return other.sub (*this).length_sq () <= len_sq_epsilon;
 	}
 
-	[[nodiscard]] bool vec3::operator!= (const vec3& other) const noexcept
+	bool vec3::operator!= (const vec3& other) const noexcept
 	{
 		return !(*this == other);
 	}
@@ -466,12 +466,12 @@ namespace my_math
 
 
 
-	[[nodiscard]] double frac_part (const double num) noexcept
+	double frac_part (const double num) noexcept
 	{
 		return num - static_cast <double> (static_cast <std::int64_t> (num));
 	}
 
-	[[nodiscard]] double floored (const double num) noexcept
+	double floored (const double num) noexcept
 	{
 		if (num > div_epsilon)
 		{
@@ -496,7 +496,7 @@ namespace my_math
 		return 0.0;
 	}
 
-	[[nodiscard]] double ceiled (const double num) noexcept
+	double ceiled (const double num) noexcept
 	{
 		if (num > div_epsilon)
 		{
@@ -521,7 +521,7 @@ namespace my_math
 		return 0.0;
 	}
 
-	[[nodiscard]] double rounded (const double num) noexcept
+	double rounded (const double num) noexcept
 	{
 		if (num > div_epsilon)
 		{
@@ -567,7 +567,7 @@ namespace my_math
 
 
 
-	[[nodiscard]] double clamped_value (const double value, const double min, const double max) noexcept
+	double clamped_value (const double value, const double min, const double max) noexcept
 	{
 		if (value > max)
 		{
@@ -582,7 +582,7 @@ namespace my_math
 		return value;
 	}
 
-	[[nodiscard]] vec2 clamped_vec2 (const vec2& vec, const double min, const double max) noexcept
+	vec2 clamped_vec2 (const vec2& vec, const double min, const double max) noexcept
 	{
 		return vec2
 		{
@@ -591,7 +591,7 @@ namespace my_math
 		};
 	}
 
-	[[nodiscard]] vec3 clamped_vec3 (const vec3& vec, const double min, const double max) noexcept
+	vec3 clamped_vec3 (const vec3& vec, const double min, const double max) noexcept
 	{
 		return vec3
 		{
@@ -622,7 +622,7 @@ namespace my_math
 
 
 
-	[[nodiscard]] double mod (const double num, const double mod_num) noexcept
+	double mod (const double num, const double mod_num) noexcept
 	{
 		double mid_num = num / mod_num;
 		floor (mid_num);
@@ -630,7 +630,7 @@ namespace my_math
 		return num - mid_num;
 	}
 
-	[[nodiscard]] double fac (const std::uint64_t num) noexcept
+	double fac (const std::uint64_t num) noexcept
 	{
 		double prod = 1.0;
 
@@ -642,7 +642,7 @@ namespace my_math
 		return prod;
 	}
 
-	[[nodiscard]] double pow (const double num, const std::int64_t pow) noexcept
+	double pow (const double num, const std::int64_t pow) noexcept
 	{
 		if (pow == 0)
 		{
@@ -669,7 +669,7 @@ namespace my_math
 		return prod;
 	}
 
-	[[nodiscard]] double sqrt (const double num, const double accuracy) noexcept
+	double sqrt (const double num, const double accuracy) noexcept
 	{
 		if (num < div_epsilon)
 		{
@@ -697,7 +697,7 @@ namespace my_math
 		return current_apprx;
 	}
 
-	[[nodiscard]] double sin (const double angle, const double accuracy) noexcept
+	double sin (const double angle, const double accuracy) noexcept
 	{
 		std::int64_t i = 0;
 		double apprx = 0;
@@ -723,7 +723,7 @@ namespace my_math
 		return apprx;
 	}
 
-	[[nodiscard]] double cos (const double angle, const double accuracy) noexcept
+	double cos (const double angle, const double accuracy) noexcept
 	{
 		std::int64_t i = 0;
 		double apprx = 0;
@@ -749,12 +749,12 @@ namespace my_math
 		return apprx;
 	}
 
-	[[nodiscard]] double tan (const double angle, const double accuracy) noexcept
+	double tan (const double angle, const double accuracy) noexcept
 	{
 		return sin (angle, accuracy) / cos (angle, accuracy);
 	}
 
-	[[nodiscard]] double calc_pi (const double accuracy) noexcept
+	double calc_pi (const double accuracy) noexcept
 	{
 		double apprx = 3.0;
 		std::uint64_t i = 1;
@@ -778,7 +778,7 @@ namespace my_math
 		return apprx;
 	}
 
-	[[nodiscard]] double calc_e (const double accuracy) noexcept
+	double calc_e (const double accuracy) noexcept
 	{
 		double apprx = 0;
 		std::uint64_t i = 0;
@@ -805,7 +805,7 @@ namespace my_math
 
 	namespace random
 	{
-		[[nodiscard]] double rand_num_normalized () noexcept
+		double rand_num_normalized () noexcept
 		{
 			std::uint64_t rand = 0;
 
@@ -820,7 +820,7 @@ namespace my_math
 			}
 		}
 
-		[[nodiscard]] double rand_num_in_interval (const double min, const double max) noexcept
+		double rand_num_in_interval (const double min, const double max) noexcept
 		{
 			const double rand = rand_num_normalized ();
 			const double interval = max - min;
@@ -828,13 +828,13 @@ namespace my_math
 			return min + shift;
 		}
 
-		[[nodiscard]] bool probability_test (const double prob) noexcept
+		bool probability_test (const double prob) noexcept
 		{
 			const double rand = rand_num_normalized ();
 			return rand <= prob;
 		}
 
-		[[nodiscard]] vec2 rand_uniform_circle_vec (const double accuracy) noexcept
+		vec2 rand_uniform_circle_vec (const double accuracy) noexcept
 		{
 			const double theta = rand_num_in_interval (0.0, 2.0 * pi);
 
@@ -845,7 +845,7 @@ namespace my_math
 			};
 		}
 
-		[[nodiscard]] vec3 rand_sphere_vec_unit_norm (const double accuracy) noexcept
+		vec3 rand_sphere_vec_unit_norm (const double accuracy) noexcept
 		{
 			vec2 circle_vec = rand_uniform_circle_vec (accuracy);
 			const double z = rand_num_in_interval (-1.0, 1.0);
@@ -859,7 +859,7 @@ namespace my_math
 			};
 		}
 
-		[[nodiscard]] double MC_sqrt (const double num, const double accuracy) noexcept
+		double MC_sqrt (const double num, const double accuracy) noexcept
 		{
 			double min = 0.0;
 			double max = (0.075 * num) + 3.334;
