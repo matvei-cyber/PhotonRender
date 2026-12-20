@@ -12,9 +12,15 @@ namespace my_math
 	inline constexpr double len_sq_epsilon = len_epsilon * len_epsilon;
 	inline constexpr double cmp_epsilon = 1e-6;
 	inline constexpr double photon_epsilon = cmp_epsilon;
-	inline constexpr double inv_uint64_t_max = 1.0 / static_cast <double> (std::numeric_limits <std::uint64_t>::max ());
+
+	inline constexpr double uint64_t_max = static_cast <double> (std::numeric_limits <std::uint64_t>::max ());
+	inline constexpr double int64_t_max = static_cast <double> (std::numeric_limits <std::int64_t>::max ());
 	inline constexpr double double_max = std::numeric_limits <double>::max ();
 
+	inline constexpr double inv_uint64_t_max = 1.0 / uint64_t_max;
+	inline constexpr double inv_int64_t_max = 1.0 / int64_t_max;
+	inline constexpr double inv_double_max = 1.0 / double_max;
+	
 	inline constexpr double pi = 3.14159265358979;
 	inline constexpr double e = 2.71828182845904;
 	inline constexpr double phi = 1.61803398874989;

@@ -11,7 +11,7 @@ struct Hit_info
 	my_math::vec3 normal;
 	double distance = my_math::double_max;
 	const BSDF* material = nullptr;
-	Emitter emitter = {my_math::vec3 {1.0, 1.0, 1.0}, 0.0};
+	const Emitter* emitter = nullptr;
 };
 
 struct Photon
@@ -19,6 +19,7 @@ struct Photon
 	my_math::vec3 origin;
 	my_math::vec3 direction;
 	my_math::vec3 spectrum;
+	Hit_info info;
 	int bounces = 0;
 
 
