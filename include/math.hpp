@@ -13,6 +13,7 @@ namespace my_math
 	inline constexpr double cmp_epsilon = 1e-6;
 	inline constexpr double photon_epsilon = cmp_epsilon;
 	inline constexpr double inv_uint64_t_max = 1.0 / static_cast <double> (std::numeric_limits <std::uint64_t>::max ());
+	inline constexpr double double_max = std::numeric_limits <double>::max ();
 
 	inline constexpr double pi = 3.14159265358979;
 	inline constexpr double e = 2.71828182845904;
