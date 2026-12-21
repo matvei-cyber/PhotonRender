@@ -13,7 +13,6 @@ bool Diffuse::scatter (Photon& current_photon) const noexcept
 {
 	const my_math::vec3 dir = current_photon.direction;
 	my_math::vec3 normal = current_photon.info.normal;
-	const double rand = my_math::random::rand_num_normalized ();
 	double reflectance;
 
 	if (current_photon.spectrum.x > 0.9)
@@ -38,7 +37,7 @@ bool Diffuse::scatter (Photon& current_photon) const noexcept
 			normal = -normal;
 		}
 
-		current_photon.origin.add (normal.mul (my_math::photon_epsilon));
+		current_photon.origin.add_rw (normal.mul (my_math::photon_epsilon));
 		my_math::vec3 rand_vec = my_math::random::rand_sphere_vec_unit_norm (1e-6);
 		double cos_theta = rand_vec.dot (normal);
 

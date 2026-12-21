@@ -29,5 +29,5 @@ struct Photon
 struct BSDF
 {
 	virtual ~BSDF () = default;
-	virtual [[nodiscard]] bool scatter (Photon& current_photon) const noexcept = 0;
+	[[nodiscard]] virtual bool scatter (Photon& current_photon) const noexcept = 0;
 };

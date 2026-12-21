@@ -67,9 +67,9 @@ void Sphere::set_emitter (const Emitter* new_emitter_ptr) noexcept
 
 	if (disc < my_math::div_epsilon)
 	{
-		return false;
 		current_photon.info.material = nullptr;
 		current_photon.info.emitter = nullptr;
+		return false;
 	}
 
 	const double disc_sq = std::sqrt (disc);
@@ -82,9 +82,9 @@ void Sphere::set_emitter (const Emitter* new_emitter_ptr) noexcept
 
 	if ((t < -my_math::div_epsilon) || (t >= current_photon.info.distance))
 	{
-		return false;
 		current_photon.info.material = nullptr;
 		current_photon.info.emitter = nullptr;
+		return false;
 	}
 
 	current_photon.info.point = O.add (D.mul (t));

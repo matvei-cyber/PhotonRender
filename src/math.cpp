@@ -803,6 +803,19 @@ namespace my_math
 
 
 
+	double deg_to_rad (const double deg_value) noexcept
+	{
+		return (deg_value * pi) / 180.0;
+	}
+
+	double rad_to_deg (const double rad_value) noexcept
+	{
+		return (rad_value * 180.0) / pi;
+	}
+
+
+
+
 	namespace random
 	{
 		double rand_num_normalized () noexcept
